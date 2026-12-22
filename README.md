@@ -4,7 +4,7 @@ Engineering test project. Run the official shuttle flow and review its timing, p
 
 ## How it works
 
-ATLAS-16 computes the sum of K signed 4 by 4 outer products. Sixteen pipelined multipliers feed 32-bit accumulators. A flush cycle commits the last product. A byte interface serializes the operands and results. It needs nine cycles per input pair of vectors including the internal send cycle. This limits useful throughput even though the core supports one outer product per clock. Optional ReLU precedes the arithmetic right shift and signed 8-bit saturation. Shift and saturation apply only when quantization is enabled.
+ATLAS-16 computes the sum of K signed 4 by 4 outer products. Sixteen pipelined multipliers feed 32-bit accumulators. A flush cycle commits the last product. One additional prefetch cycle registers the first accumulator before quantization. A byte interface serializes the operands and results. It needs nine cycles per input pair of vectors including the internal send cycle. This limits useful throughput even though the core supports one outer product per clock. Optional ReLU precedes the arithmetic right shift and signed 8-bit saturation. Shift and saturation apply only when quantization is enabled.
 
 ## How to test
 

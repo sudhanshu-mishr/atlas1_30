@@ -17,7 +17,7 @@ module atlas_npu (
 );
     localparam IDLE=2'd0, RUN=2'd1, DRAIN=2'd2, FLUSH=2'd3;
     reg [1:0] state;
-    reg pending;
+    reg pending, raw_valid;
     always @(posedge clk) pending <= !rst && in_ready && in_valid;
     reg [8:0] left;
     reg quant, relu;
@@ -26,7 +26,7 @@ module atlas_npu (
     wire signed [31:0] accum [0:15];
     assign cmd_ready = state == IDLE && !rst;
     assign in_ready = state == RUN && !rst;
-    assign out_valid = state == DRAIN && !rst;
+    assign out_valid = state == DRAIN && raw_valid && !rst;
     assign out_index = idx;
     genvar i,j;
     generate for(i=0;i<4;i=i+1) begin: rows
@@ -49,7 +49,17 @@ module atlas_npu (
     end endgenerate
 
     // Arithmetic shift rounds toward minus infinity, not nearest.
-    wire signed [31:0] raw = accum[idx];
+    // Prefetch once after FLUSH. Advance only on a complete word handshake.
+    reg signed [31:0] raw;
+
+    always @(posedge clk) begin
+      if (rst || state != DRAIN) raw_valid <= 0;
+      else begin
+        raw_valid <= 1;
+        if (!raw_valid) raw <= accum[0];
+        else if (out_ready && idx != 15) raw <= accum[idx + 4'd1];
+      end
+    end
     wire signed [31:0] act = (relu && raw<0) ? 32'sd0 : raw;
     wire signed [31:0] scaled = act >>> shift;
     assign out_data = !quant ? act :
@@ -76,7 +86,7 @@ module atlas_npu (
             if(left==1) state<=FLUSH;
           end
           FLUSH: state<=DRAIN;
-          DRAIN: if(out_ready) begin
+          DRAIN: if(out_valid && out_ready) begin
             if(idx==15) state<=IDLE;
             else idx<=idx+1'b1;
           end
