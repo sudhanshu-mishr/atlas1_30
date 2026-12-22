@@ -24,13 +24,14 @@
   "MAGIC_WRITE_LEF_PINONLY": 1,
   "RUN_POST_GRT_DESIGN_REPAIR": true,
   "RUN_POST_GRT_RESIZER_TIMING": true,
-  "DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 48,
   "DESIGN_REPAIR_MAX_CAP_PCT": 35,
-  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 48,
   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 35,
-  "PL_RESIZER_SETUP_SLACK_MARGIN": 1.5,
-  "GRT_RESIZER_SETUP_SLACK_MARGIN": 1.2,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 2.2,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 2,
   "RSZ_CORNERS": [
+    "max_ss_n40C_1v60",
     "max_ss_100C_1v60",
     "min_ff_n40C_1v95",
     "nom_tt_025C_1v80"
@@ -44,5 +45,35 @@
     "sky130_fd_sc_hd__clkdlybuf4s25_2",
     "sky130_fd_sc_hd__clkdlybuf4s50_1",
     "sky130_fd_sc_hd__clkdlybuf4s50_2"
-  ]
+  ],
+  "LIB": {
+    "*_tt_025C_1v80": [
+      "pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+    ],
+    "*_ss_100C_1v60": [
+      "pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib"
+    ],
+    "*_ff_n40C_1v95": [
+      "pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib"
+    ],
+    "*_ss_n40C_1v60": [
+      "pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60.lib"
+    ]
+  },
+  "STA_CORNERS": [
+    "nom_tt_025C_1v80",
+    "nom_ss_100C_1v60",
+    "nom_ff_n40C_1v95",
+    "nom_ss_n40C_1v60",
+    "min_tt_025C_1v80",
+    "min_ss_100C_1v60",
+    "min_ff_n40C_1v95",
+    "min_ss_n40C_1v60",
+    "max_tt_025C_1v80",
+    "max_ss_100C_1v60",
+    "max_ff_n40C_1v95",
+    "max_ss_n40C_1v60"
+  ],
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 260,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 230
 }
